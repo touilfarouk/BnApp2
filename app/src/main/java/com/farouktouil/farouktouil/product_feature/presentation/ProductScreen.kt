@@ -170,7 +170,7 @@ fun ProductScreen(
                 },
                 navigationIcon = {
                     IconButton(onClick = { scope.launch { drawerState.open() } }) {
-                        Icon(imageVector = Icons.Default.Menu, contentDescription = "Menu")
+                        Icon(imageVector = Icons.Default.Menu, contentDescription = stringResource(id = R.string.menu))
                     }
                 },
                 actions = {
@@ -189,7 +189,7 @@ fun ProductScreen(
                         IconButton(onClick = { showFilterMenu = true }) {
                             Icon(
                                 imageVector = Icons.Default.FilterList,
-                                contentDescription = "Filter structures"
+                                contentDescription = stringResource(id = R.string.filter_structures)
                             )
                         }
                         DropdownMenu(
@@ -319,18 +319,18 @@ fun ProductScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Text(
-                                    text = "Recherche & filtres",
+                                    text = stringResource(id = R.string.search_and_filter),
                                     style = MaterialTheme.typography.titleMedium
                                 )
                                 TextButton(onClick = { inlineFiltersExpanded = !inlineFiltersExpanded }) {
-                                    Text(if (inlineFiltersExpanded) "Masquer" else "Afficher")
+                                    Text(if (inlineFiltersExpanded) stringResource(id = R.string.hide) else stringResource(id = R.string.show))
                                 }
                             }
                             if (inlineFiltersExpanded) {
                                 OutlinedTextField(
                                     value = productSearchQuery.value,
                                     onValueChange = { productSearchQuery.value = it },
-                                    label = { Text("Rechercher un matériel") },
+                                    label = { Text(stringResource(id = R.string.product_search_label)) },
                                     singleLine = true,
                                     leadingIcon = {
                                         Icon(
@@ -351,8 +351,8 @@ fun ProductScreen(
                                         value = structureFilterSelection ?: "",
                                         onValueChange = {},
                                         readOnly = true,
-                                        label = { Text("Structure") },
-                                        placeholder = { Text("Toutes les structures") },
+                                        label = { Text(stringResource(id = R.string.deliverer)) },
+                                        placeholder = { Text(stringResource(id = R.string.all_structures)) },
                                         trailingIcon = {
                                             ExposedDropdownMenuDefaults.TrailingIcon(expanded = structureFilterMenuExpanded)
                                         }
@@ -362,7 +362,7 @@ fun ProductScreen(
                                         onDismissRequest = { structureFilterMenuExpanded = false }
                                     ) {
                                         DropdownMenuItem(
-                                            text = { Text("Toutes les structures") },
+                                            text = { Text(stringResource(id = R.string.all_structures)) },
                                             onClick = {
                                                 structureFilterSelection = null
                                                 personnelFilterSelection = null
@@ -407,8 +407,8 @@ fun ProductScreen(
                                         onValueChange = {},
                                         readOnly = true,
                                         enabled = personnelFilterOptions.isNotEmpty(),
-                                        label = { Text("Personnel") },
-                                        placeholder = { Text("Tous les personnels") },
+                                        label = { Text(stringResource(id = R.string.personnel_label)) },
+                                        placeholder = { Text(stringResource(id = R.string.all_personnel)) },
                                         trailingIcon = {
                                             ExposedDropdownMenuDefaults.TrailingIcon(expanded = personnelFilterMenuExpanded)
                                         }
@@ -418,7 +418,7 @@ fun ProductScreen(
                                         onDismissRequest = { personnelFilterMenuExpanded = false }
                                     ) {
                                         DropdownMenuItem(
-                                            text = { Text("Tous les personnels") },
+                                            text = { Text(stringResource(id = R.string.all_personnel)) },
                                             onClick = {
                                                 personnelFilterSelection = null
                                                 personnelFilterMenuExpanded = false
@@ -513,7 +513,7 @@ fun ProductScreen(
                                         }
                                         product.assignedPersonnelName?.takeIf { it.isNotBlank() }?.let { assignee ->
                                             Text(
-                                                text = "Affecté à : $assignee",
+                                                text = stringResource(id = R.string.assigned_to, assignee),
                                                 style = MaterialTheme.typography.bodySmall
                                             )
                                         }
@@ -522,7 +522,7 @@ fun ProductScreen(
                                         IconButton(onClick = { isMenuExpanded = true }) {
                                             Icon(
                                                 imageVector = Icons.Default.MoreVert,
-                                                contentDescription = "More Options"
+                                                contentDescription = stringResource(id = R.string.more_options)
                                             )
                                         }
                                         DropdownMenu(
@@ -530,7 +530,7 @@ fun ProductScreen(
                                             onDismissRequest = { isMenuExpanded = false }
                                         ) {
                                             DropdownMenuItem(
-                                                text = { Text("Modifier") },
+                                                text = { Text(stringResource(id = R.string.edit)) },
                                                 leadingIcon = {
                                                     Icon(
                                                         imageVector = Icons.Default.Edit,
@@ -544,7 +544,7 @@ fun ProductScreen(
                                                 }
                                             )
                                             DropdownMenuItem(
-                                                text = { Text("Supprimer", color = errorLight) },
+                                                text = { Text(stringResource(id = R.string.delete), color = errorLight) },
                                                 leadingIcon = {
                                                     Icon(
                                                         imageVector = Icons.Default.Delete,
@@ -596,7 +596,7 @@ fun ProductForm(
         if (result.contents != null) {
             // Set the scanned result as the product name
             name.value = result.contents
-            Toast.makeText(context, "Scanned: ${result.contents}", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, context.getString(R.string.scanned, result.contents), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -608,7 +608,7 @@ fun ProductForm(
         Button(
             onClick = {
                 val options = ScanOptions().apply {
-                    setPrompt("Scan un Matériel ou équipement barcode")
+                    setPrompt(context.getString(R.string.barcode_scan_prompt))
                     setBeepEnabled(true)
                     setOrientationLocked(true)
                     setDesiredBarcodeFormats(ScanOptions.ALL_CODE_TYPES)
@@ -620,17 +620,17 @@ fun ProductForm(
         ) {
             Icon(
                 imageVector = Icons.Default.QrCodeScanner,
-                contentDescription = "Scan Barcode"
+                contentDescription = context.getString(R.string.scan_barcode)
             )
             Spacer(modifier = Modifier.width(8.dp))
-            Text("Scan Barcode")
+            Text(stringResource(id = R.string.scan_barcode))
         }
         Spacer(modifier = Modifier.height(8.dp))
 
         OutlinedTextField(
             value = name.value,
             onValueChange = { name.value = it },
-            label = { Text("Nom Matériels ou équipements") },
+            label = { Text(stringResource(id = R.string.product_name)) },
             modifier = Modifier.fillMaxWidth()
         )
         Spacer(modifier = Modifier.height(8.dp))
@@ -638,7 +638,7 @@ fun ProductForm(
         OutlinedTextField(
             value = label.value,
             onValueChange = { label.value = it },
-            label = { Text("Labelle du Matériels ou équipements ") },
+            label = { Text(stringResource(id = R.string.product_label)) },
             modifier = Modifier.fillMaxWidth()
         )
         Spacer(modifier = Modifier.height(8.dp))
@@ -648,7 +648,7 @@ fun ProductForm(
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Text(
-                text = "Accessoires",
+                text = stringResource(id = R.string.accessories),
                 style = MaterialTheme.typography.bodyMedium
             )
             accessoryGroups.forEach { rowTypes ->
@@ -673,7 +673,10 @@ fun ProductForm(
                                     }
                                 }
                             )
-                            Text(text = stringResource(id = accessoryType.labelRes))
+                            Text(
+                                text = stringResource(id = accessoryType.labelRes),
+                                style = MaterialTheme.typography.bodySmall
+                            )
                         }
                     }
                     repeat(3 - rowTypes.size) {
@@ -710,20 +713,19 @@ fun ProductForm(
         //     modifier = Modifier.fillMaxWidth(),
         //     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
         // )
-        // Spacer(modifier = Modifier.height(8.dp))
 
-        // OutlinedTextField(
-        //     value = maxQuantity.value,
-        //     onValueChange = { maxQuantity.value = it },
-        //     label = { Text("Maximum Quantity") },
-        //     modifier = Modifier.fillMaxWidth(),
-        //     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
-        // )
+        OutlinedTextField(
+            value = maxQuantity.value,
+            onValueChange = { maxQuantity.value = it },
+            label = { Text(stringResource(id = R.string.max_quantity)) },
+            modifier = Modifier.fillMaxWidth(),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+        )
         Spacer(modifier = Modifier.height(8.dp))
 
         val structures = remember(availableStructures) { availableStructures }
         var expanded by remember { mutableStateOf(false) }
-        val selectedStructureName = selectedStructure.value ?: "Choisir une structure"
+        val selectedStructureName = selectedStructure.value ?: stringResource(id = R.string.select_structure)
         val selectedPersonnelValue = selectedPersonnel.value
         val filteredPersonnel by remember(selectedStructure.value, availablePersonnel, selectedPersonnelValue) {
             derivedStateOf {
@@ -744,7 +746,7 @@ fun ProductForm(
             }
         }
         var personnelExpanded by remember { mutableStateOf(false) }
-        val selectedPersonnelName = selectedPersonnelValue?.fullName ?: "Sélectionner un personnel"
+        val selectedPersonnelName = selectedPersonnelValue?.fullName ?: stringResource(id = R.string.select_personnel)
 
         LaunchedEffect(selectedStructure.value) {
             val structure = selectedStructure.value
@@ -766,7 +768,7 @@ fun ProductForm(
                     .fillMaxWidth(),
                 value = selectedStructureName,
                 onValueChange = {},
-                label = { Text("Structure") },
+                label = { Text(stringResource(id = R.string.structure)) },
                 readOnly = true,
                 enabled = structures.isNotEmpty(),
                 trailingIcon = {
@@ -795,7 +797,7 @@ fun ProductForm(
         if (structures.isEmpty()) {
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "Aucune structure disponible. Ajoutez-en depuis l'écran Structures.",
+                text = stringResource(id = R.string.no_structure_available),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.error
             )
@@ -815,7 +817,7 @@ fun ProductForm(
                     .fillMaxWidth(),
                 value = selectedPersonnelName,
                 onValueChange = {},
-                label = { Text("Personnel") },
+                label = { Text(stringResource(id = R.string.personnel)) },
                 readOnly = true,
                 enabled = filteredPersonnel.isNotEmpty(),
                 trailingIcon = {
@@ -829,7 +831,7 @@ fun ProductForm(
                 onDismissRequest = { personnelExpanded = false }
             ) {
                 DropdownMenuItem(
-                    text = { Text("Aucun personnel") },
+                    text = { Text(stringResource(id = R.string.no_personnel)) },
                     onClick = {
                         selectedPersonnel.value = null
                         personnelExpanded = false
@@ -858,7 +860,7 @@ fun ProductForm(
         personnelError?.let { errorMessage ->
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = errorMessage,
+                text = stringResource(id = R.string.personnel_error, errorMessage),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.error
             )
@@ -868,9 +870,9 @@ fun ProductForm(
             Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text = if (selectedStructure.value.isNullOrEmpty()) {
-                    "Aucun personnel disponible pour l'instant."
+                    stringResource(id = R.string.no_personnel_available)
                 } else {
-                    "Aucun personnel trouvé pour cette structure."
+                    stringResource(id = R.string.no_personnel_for_structure)
                 },
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.error
@@ -879,21 +881,21 @@ fun ProductForm(
 
         Spacer(modifier = Modifier.height(4.dp))
         TextButton(onClick = onRefreshPersonnel) {
-            Text("Actualiser le personnel")
+            Text(stringResource(id = R.string.refresh_personnel))
         }
 
         Spacer(modifier = Modifier.height(8.dp))
         Button(
             onClick = onSave
         ) {
-            Text(text = "Enregistrer")
+            Text(text = stringResource(id = R.string.save))
         }
 
         // Show message if deliverer not selected
         if (selectedStructure.value.isNullOrEmpty() && structures.isNotEmpty()) {
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "prière de selectionner une structure",
+                text = stringResource(id = R.string.select_structure_first),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.error
             )

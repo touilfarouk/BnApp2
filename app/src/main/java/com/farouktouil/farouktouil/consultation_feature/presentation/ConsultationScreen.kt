@@ -27,12 +27,14 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.paging.LoadState
 import androidx.paging.compose.collectAsLazyPagingItems
+import com.farouktouil.farouktouil.R
 import com.farouktouil.farouktouil.consultation_feature.domain.model.AppelConsultation
 import com.farouktouil.farouktouil.core.util.NetworkUtils
 import com.farouktouil.farouktouil.personnel_feature.presentation.LoadingItem
@@ -52,12 +54,12 @@ fun ConsultationScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Appels de Consultation") },
+                title = { Text(stringResource(R.string.consultation_screen_title)) },
                 navigationIcon = {
                     IconButton(onClick = { scope.launch { drawerState.open() } }) {
                         Icon(
                             imageVector = Icons.Default.Menu,
-                            contentDescription = "Open navigation drawer"
+                            contentDescription = stringResource(R.string.open_navigation_drawer)
                         )
                     }
                 }
@@ -131,8 +133,10 @@ fun ConsultationScreen(
 
 @Composable
 fun ConsultationCard(consultation: AppelConsultation) {
-    val title = consultation.title.ifEmpty { "Sans titre" }
-    val date = consultation.depositDate.ifEmpty { "Date inconnue" }
+    val noTitle = stringResource(R.string.no_title)
+    val unknownDate = stringResource(R.string.unknown_date)
+    val title = consultation.title.ifEmpty { noTitle }
+    val date = consultation.depositDate.ifEmpty { unknownDate }
     val id = consultation.id
     val documents = consultation.documents
     var selectedDocument by remember { mutableStateOf<AppelConsultation.Document?>(null) }
@@ -206,7 +210,7 @@ fun ConsultationCard(consultation: AppelConsultation) {
             if (documents.isNotEmpty()) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        text = "Documents:",
+                        text = stringResource(R.string.documents_label),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontWeight = FontWeight.Medium
@@ -259,7 +263,7 @@ fun DocumentItem(
                     modifier = Modifier.size(18.dp)
                 )
                 Text(
-                    text = "Document",
+                    text = stringResource(R.string.document),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontWeight = FontWeight.Medium
@@ -267,7 +271,7 @@ fun DocumentItem(
             }
             Spacer(modifier = Modifier.height(2.dp))
             Text(
-                text = "(${document.year})",
+                text = stringResource(R.string.document_year, document.year.toString()),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
             )
@@ -291,7 +295,7 @@ fun ErrorItem(message: String, onRetry: () -> Unit) {
             Text(text = message, color = MaterialTheme.colorScheme.onError)
             Spacer(modifier = Modifier.height(8.dp))
             Button(onClick = onRetry) {
-                Text("Retry")
+                Text(stringResource(R.string.retry))
             }
         }
     }
@@ -313,9 +317,9 @@ fun SearchAndFilterCard(state: ConsultationScreenState, onEvent: (ConsultationEv
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text("Search & Filter", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.search_and_filter), style = MaterialTheme.typography.titleMedium)
                 TextButton(onClick = { expanded = !expanded }) {
-                    Text(if (expanded) "Hide" else "Show")
+                    Text(if (expanded) stringResource(R.string.hide) else stringResource(R.string.show))
                 }
             }
 
@@ -324,14 +328,14 @@ fun SearchAndFilterCard(state: ConsultationScreenState, onEvent: (ConsultationEv
                 OutlinedTextField(
                     value = state.nomAppelConsultation,
                     onValueChange = { onEvent(ConsultationEvent.OnNomAppelConsultationChanged(it)) },
-                    label = { Text("Search by Name") },
+                    label = { Text(stringResource(R.string.search_by_name)) },
                     modifier = Modifier.fillMaxWidth()
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 OutlinedTextField(
                     value = state.dateDepot,
                     onValueChange = { onEvent(ConsultationEvent.OnDateDepotChanged(it)) },
-                    label = { Text("Search by Date") },
+                    label = { Text(stringResource(R.string.search_by_date)) },
                     modifier = Modifier.fillMaxWidth()
                 )
             }

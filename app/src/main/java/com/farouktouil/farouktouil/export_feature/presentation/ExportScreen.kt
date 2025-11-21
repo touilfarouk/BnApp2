@@ -28,10 +28,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.window.Dialog
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.hilt.navigation.compose.hiltViewModel
+
+import com.farouktouil.farouktouil.R
 
 import java.io.File
 
@@ -60,10 +63,10 @@ fun ExportScreen(
             )
             val intent = Intent(Intent.ACTION_SEND)
             intent.type = "text/csv"
-            intent.putExtra(Intent.EXTRA_SUBJECT,"My Export Data")
+            intent.putExtra(Intent.EXTRA_SUBJECT, context.getString(R.string.export_share_subject))
             intent.putExtra(Intent.EXTRA_STREAM,uri)
 
-            val chooser = Intent.createChooser(intent,"Share With")
+            val chooser = Intent.createChooser(intent, context.getString(R.string.share_with))
             ContextCompat.startActivity(
                 context,chooser,null
             )
@@ -94,10 +97,10 @@ fun ExportScreen(
                 modifier = Modifier.fillMaxWidth(0.8f)
             ) {
                 OutlinedTextField(
-                    value = selectedStructure ?: "Toutes les structures",
+                    value = selectedStructure ?: stringResource(R.string.all_structures),
                     onValueChange = {},
                     readOnly = true,
-                    label = { Text("Sélectionner une structure") },
+                    label = { Text(stringResource(R.string.select_structure_prompt)) },
                     trailingIcon = {
                         ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded)
 
@@ -112,7 +115,7 @@ fun ExportScreen(
                 ) {
                     // "All structures" option
                     DropdownMenuItem(
-                        text = { Text("Toutes les structures") },
+                        text = { Text(stringResource(R.string.all_structures)) },
                         onClick = {
                             exportViewModel.setSelectedStructure(null)
                             expanded = false
@@ -135,7 +138,7 @@ fun ExportScreen(
             Spacer(modifier = Modifier.height(16.dp))
 
             Text(
-                "Collected data amount: ${exportViewModel.collectedDataAmount}",
+                stringResource(R.string.collected_data_amount, exportViewModel.collectedDataAmount),
                 style = MaterialTheme.typography.bodySmall,
                 fontWeight = FontWeight.Bold,
               //  color = white,
@@ -147,7 +150,7 @@ fun ExportScreen(
             ) {
                 Icon(
                     imageVector = Icons.Default.IosShare, // Export file icon
-                    contentDescription = "Export File",
+                    contentDescription = stringResource(R.string.export_file_description),
                     tint = MaterialTheme.colorScheme.primary // Adjust color if needed
                 )
             }
@@ -160,7 +163,7 @@ fun ExportScreen(
                 ){
                     Icon(
                         imageVector = Icons.Default.ImportExport,
-                        contentDescription = "export",
+                        contentDescription = stringResource(R.string.share_export_description),
                        // tint = orange,
                         modifier = Modifier
                             .size(120.dp)
@@ -184,7 +187,10 @@ fun ExportScreen(
                    // color = white
                 )
                 Text(
-                    "Generating File (${fileExportState.generatingProgress}%) ...",
+                    stringResource(
+                        R.string.generating_file_progress,
+                        fileExportState.generatingProgress
+                    ),
                   //  color = white,
                     style = MaterialTheme.typography.bodySmall,
                     fontWeight = FontWeight.Medium
