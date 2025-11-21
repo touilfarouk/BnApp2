@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -23,6 +24,12 @@ import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.QrCodeScanner
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.outlined.BatteryChargingFull
+import androidx.compose.material.icons.outlined.EventSeat
+import androidx.compose.material.icons.outlined.Keyboard
+import androidx.compose.material.icons.outlined.Mouse
+import androidx.compose.material.icons.outlined.Print
+import androidx.compose.material.icons.outlined.Work
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.DrawerState
@@ -51,6 +58,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
@@ -78,9 +86,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Surface
 import com.farouktouil.farouktouil.product_feature.presentation.state.PersonnelListItem
 import androidx.compose.material3.TextButton
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.window.Popup
+import androidx.compose.ui.window.PopupProperties
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -673,10 +685,47 @@ fun ProductForm(
                                     }
                                 }
                             )
-                            Text(
-                                text = stringResource(id = accessoryType.labelRes),
-                                style = MaterialTheme.typography.bodySmall
-                            )
+                            val (icon, tint) = when (accessoryType) {
+                                AccessoryType.MOUSE -> Icons.Outlined.Mouse to MaterialTheme.colorScheme.primary
+                                AccessoryType.KEYBOARD -> Icons.Outlined.Keyboard to MaterialTheme.colorScheme.secondary
+                                AccessoryType.UPS -> Icons.Outlined.BatteryChargingFull to MaterialTheme.colorScheme.tertiary
+                                AccessoryType.CHAIR -> Icons.Outlined.EventSeat to MaterialTheme.colorScheme.primaryContainer
+                                AccessoryType.DESK -> Icons.Outlined.Work to MaterialTheme.colorScheme.secondaryContainer
+                                AccessoryType.PRINTER -> Icons.Outlined.Print to MaterialTheme.colorScheme.tertiaryContainer
+                            }
+                            var showInfo by remember(accessoryType) { mutableStateOf(false) }
+                            Box {
+                                Icon(
+                                    imageVector = icon,
+                                    contentDescription = stringResource(id = accessoryType.labelRes),
+                                    tint = tint,
+                                    modifier = Modifier
+                                        .size(24.dp)
+                                        .clickable { showInfo = !showInfo }
+                                )
+                                if (showInfo) {
+                                    Popup(
+                                        alignment = Alignment.TopCenter,
+                                        offset = IntOffset(x = 0, y = -36),
+                                        onDismissRequest = { showInfo = false },
+                                        properties = PopupProperties(focusable = true)
+                                    ) {
+                                        Surface(
+                                            shape = RoundedCornerShape(12.dp),
+                                            color = Color.Black.copy(alpha = 0.85f),
+                                            tonalElevation = 0.dp,
+                                            shadowElevation = 2.dp
+                                        ) {
+                                            Text(
+                                                text = stringResource(id = accessoryType.labelRes),
+                                                color = Color.White,
+                                                style = MaterialTheme.typography.labelSmall,
+                                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                                            )
+                                        }
+                                    }
+                                }
+                            }
                         }
                     }
                     repeat(3 - rowTypes.size) {
