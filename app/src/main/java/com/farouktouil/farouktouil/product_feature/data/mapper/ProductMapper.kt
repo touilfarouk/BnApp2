@@ -11,7 +11,6 @@ fun Product.toProductEntity(): ProductEntity {
         pricePerAmount = pricePerAmount,
         quantity = quantity,
         minQuantity = minQuantity,
-        maxQuantity = maxQuantity,
         structureName = structureName,
         assignedPersonnelId = assignedPersonnelId,
         assignedPersonnelName = assignedPersonnelName
@@ -26,7 +25,6 @@ fun ProductEntity.toProduct(): Product {
         pricePerAmount = pricePerAmount,
         quantity = quantity,
         minQuantity = minQuantity,
-        maxQuantity = maxQuantity,
         structureName = structureName,
         assignedPersonnelId = assignedPersonnelId,
         assignedPersonnelName = assignedPersonnelName

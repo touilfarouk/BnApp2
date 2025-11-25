@@ -172,13 +172,12 @@ class ProductViewModel @Inject constructor(
         }
     }
 
-    fun insert(
+    suspend fun insert(
         name: String,
         label: String = "",
         pricePerAmount: Double,
         quantity: Int = 0,
         minQuantity: Int = 0,
-        maxQuantity: Int = 100,
         structureName: String?,
         assignedPersonnelId: Int?,
         assignedPersonnelName: String?,
@@ -191,7 +190,6 @@ class ProductViewModel @Inject constructor(
             pricePerAmount = pricePerAmount.toFloat(),
             quantity = quantity,
             minQuantity = minQuantity,
-            maxQuantity = maxQuantity,
             structureName = structureName,
             assignedPersonnelId = assignedPersonnelId,
             assignedPersonnelName = assignedPersonnelName,
@@ -233,7 +231,6 @@ class ProductViewModel @Inject constructor(
             pricePerAmount = this.pricePerAmount,
             quantity = this.quantity,
             minQuantity = this.minQuantity,
-            maxQuantity = this.maxQuantity,
             structureName = this.structureName,
             assignedPersonnelId = this.assignedPersonnelId,
             assignedPersonnelName = this.assignedPersonnelName,

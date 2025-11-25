@@ -263,10 +263,10 @@ fun ProductDetailsContent(
                         text = "${product.quantity}",
                         style = MaterialTheme.typography.bodyLarge,
                         fontWeight = FontWeight.Bold,
-                        color = when {
-                            product.quantity <= product.minQuantity -> Color.Red
-                            product.quantity >= product.maxQuantity -> Color(0xFFFF9800)
-                            else -> MaterialTheme.colorScheme.primary
+                        color = if (product.quantity <= product.minQuantity) {
+                            Color.Red
+                        } else {
+                            MaterialTheme.colorScheme.primary
                         }
                     )
                 }
@@ -290,34 +290,18 @@ fun ProductDetailsContent(
 
                 Spacer(modifier = Modifier.height(8.dp))
 
-                // Quantité maximale
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Text(
-                        text = "Quantité maximale :",
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-                    Text(
-                        text = "${product.maxQuantity}",
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(8.dp))
 
                 // État du stock
-                val stockStatus = when {
-                    product.quantity <= product.minQuantity -> "Stock faible"
-                    product.quantity >= product.maxQuantity -> "Surstock"
-                    else -> "Stock normal"
+                val stockStatus = if (product.quantity <= product.minQuantity) {
+                    "Stock faible"
+                } else {
+                    "Stock normal"
                 }
 
-                val statusColor = when (stockStatus) {
-                    "Stock faible" -> Color.Red
-                    "Surstock" -> Color(0xFFFF9800)
-                    else -> Color.Green
+                val statusColor = if (stockStatus == "Stock faible") {
+                    Color.Red
+                } else {
+                    Color.Green
                 }
 
                 Row(

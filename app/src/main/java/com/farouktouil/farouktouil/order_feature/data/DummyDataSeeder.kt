@@ -37,7 +37,6 @@ class DummyDataSeeder @Inject constructor(
                 pricePerAmount = 245000f,
                 quantity = 12,
                 minQuantity = 2,
-                maxQuantity = 20,
                 structureName = structureName,
                 assignedPersonnelId = 101,
                 assignedPersonnelName = "Nadia Ben"
@@ -49,7 +48,6 @@ class DummyDataSeeder @Inject constructor(
                 pricePerAmount = 68000f,
                 quantity = 15,
                 minQuantity = 3,
-                maxQuantity = 25,
                 structureName = structureName,
                 assignedPersonnelId = 102,
                 assignedPersonnelName = "Yacine Kaci"

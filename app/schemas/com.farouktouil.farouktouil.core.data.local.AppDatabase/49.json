@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 49,
-    "identityHash": "f4e145616e12c04314c59fab14afa854",
+    "identityHash": "21c0688b444108eb5e63c16c029c8bc4",
     "entities": [
       {
         "tableName": "OrderEntity",
@@ -99,7 +99,7 @@
       },
       {
         "tableName": "products",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`productId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `label` TEXT NOT NULL, `pricePerAmount` REAL NOT NULL, `quantity` INTEGER NOT NULL, `minQuantity` INTEGER NOT NULL, `maxQuantity` INTEGER NOT NULL, `structureName` TEXT, `assignedPersonnelId` INTEGER, `assignedPersonnelName` TEXT, `barcode` TEXT NOT NULL)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`productId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `label` TEXT NOT NULL, `pricePerAmount` REAL NOT NULL, `quantity` INTEGER NOT NULL, `minQuantity` INTEGER NOT NULL, `structureName` TEXT, `assignedPersonnelId` INTEGER, `assignedPersonnelName` TEXT, `barcode` TEXT NOT NULL)",
         "fields": [
           {
             "fieldPath": "productId",
@@ -134,12 +134,6 @@
           {
             "fieldPath": "minQuantity",
             "columnName": "minQuantity",
-            "affinity": "INTEGER",
-            "notNull": true
-          },
-          {
-            "fieldPath": "maxQuantity",
-            "columnName": "maxQuantity",
             "affinity": "INTEGER",
             "notNull": true
           },
@@ -747,7 +741,7 @@
     "views": [],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'f4e145616e12c04314c59fab14afa854')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '21c0688b444108eb5e63c16c029c8bc4')"
     ]
   }
 }

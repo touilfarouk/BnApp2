@@ -115,7 +115,6 @@ fun ProductScreen(
     val label = remember { mutableStateOf("") }
     val quantity = remember { mutableStateOf("") }
     val minQuantity = remember { mutableStateOf("") }
-    val maxQuantity = remember { mutableStateOf("") }
     val selectedStructure = remember { mutableStateOf<String?>(null) }
     val selectedAccessories = remember { mutableStateOf(setOf<AccessoryType>()) }
     val structures: List<String> by productViewModel.structures.collectAsStateWithLifecycle()
@@ -241,7 +240,6 @@ fun ProductScreen(
                 label.value = ""
                 quantity.value = ""
                 minQuantity.value = ""
-                maxQuantity.value = ""
                 selectedStructure.value = null
                 selectedAccessories.value = emptySet()
                 selectedPersonnel.value = null
@@ -258,7 +256,6 @@ fun ProductScreen(
                     label = label,
                     quantity = quantity,
                     minQuantity = minQuantity,
-                    maxQuantity = maxQuantity,
                     selectedStructure = selectedStructure,
                     selectedPersonnel = selectedPersonnel,
                     selectedAccessories = selectedAccessories,
@@ -271,8 +268,6 @@ fun ProductScreen(
                         val priceValue = price.value.toDoubleOrNull() ?: 0.0
                         val quantityValue = quantity.value.toIntOrNull() ?: 0
                         val minQuantityValue = minQuantity.value.toIntOrNull() ?: 0
-                        val maxQuantityValue = maxQuantity.value.toIntOrNull() ?: 100
-
                         val selectedPersonnelItem = selectedPersonnel.value
                         val accessoriesSelection = selectedAccessories.value
 
@@ -283,25 +278,25 @@ fun ProductScreen(
                                 pricePerAmount = priceValue.toFloat(),
                                 quantity = quantityValue,
                                 minQuantity = minQuantityValue,
-                                maxQuantity = maxQuantityValue,
                                 structureName = selectedStructure.value,
                                 assignedPersonnelId = selectedPersonnelItem?.id,
                                 assignedPersonnelName = selectedPersonnelItem?.fullName
                             )
                             productViewModel.update(updatedProduct, accessoriesSelection)
                         } else {
-                            productViewModel.insert(
-                                name = name.value,
-                                label = label.value,
-                                pricePerAmount = priceValue,
-                                quantity = quantityValue,
-                                minQuantity = minQuantityValue,
-                                maxQuantity = maxQuantityValue,
-                                structureName = selectedStructure.value,
-                                assignedPersonnelId = selectedPersonnelItem?.id,
-                                assignedPersonnelName = selectedPersonnelItem?.fullName,
-                                accessories = accessoriesSelection
-                            )
+                            scope.launch {
+                                productViewModel.insert(
+                                    name = name.value,
+                                    label = label.value,
+                                    pricePerAmount = priceValue,
+                                    quantity = quantityValue,
+                                    minQuantity = minQuantityValue,
+                                    structureName = selectedStructure.value,
+                                    assignedPersonnelId = selectedPersonnelItem?.id,
+                                    assignedPersonnelName = selectedPersonnelItem?.fullName,
+                                    accessories = accessoriesSelection
+                                )
+                            }
                         }
 
                         selectedAccessories.value = emptySet()
@@ -589,7 +584,6 @@ fun ProductForm(
     label: MutableState<String>,
     quantity: MutableState<String>,
     minQuantity: MutableState<String>,
-    maxQuantity: MutableState<String>,
     selectedStructure: MutableState<String?>,
     selectedPersonnel: MutableState<PersonnelListItem?>,
     selectedAccessories: MutableState<Set<AccessoryType>>,
@@ -763,13 +757,6 @@ fun ProductForm(
         //     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
         // )
 
-        OutlinedTextField(
-            value = maxQuantity.value,
-            onValueChange = { maxQuantity.value = it },
-            label = { Text(stringResource(id = R.string.max_quantity)) },
-            modifier = Modifier.fillMaxWidth(),
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
-        )
         Spacer(modifier = Modifier.height(8.dp))
 
         val structures = remember(availableStructures) { availableStructures }
@@ -928,16 +915,34 @@ fun ProductForm(
             )
         }
 
-        Spacer(modifier = Modifier.height(4.dp))
-        TextButton(onClick = onRefreshPersonnel) {
-            Text(stringResource(id = R.string.refresh_personnel))
-        }
-
         Spacer(modifier = Modifier.height(8.dp))
-        Button(
-            onClick = onSave
+        
+        // Buttons row
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Text(text = stringResource(id = R.string.save))
+            // Refresh Personnel Button (Orange)
+            Button(
+                onClick = onRefreshPersonnel,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFFFF9800), // Orange color
+                    contentColor = Color.White
+                )
+            ) {
+                Text(stringResource(id = R.string.refresh_personnel))
+            }
+
+            // Save Button (Green)
+            Button(
+                onClick = onSave,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFF4CAF50), // Green color
+                    contentColor = Color.White
+                )
+            ) {
+                Text(text = stringResource(id = R.string.save))
+            }
         }
 
         // Show message if deliverer not selected

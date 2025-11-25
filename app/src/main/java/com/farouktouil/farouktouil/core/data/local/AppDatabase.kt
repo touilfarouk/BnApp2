@@ -33,6 +33,7 @@ import com.farouktouil.farouktouil.core.data.local.migrations.MIGRATION_43_44
 import com.farouktouil.farouktouil.core.data.local.migrations.MIGRATION_46_47
 import com.farouktouil.farouktouil.core.data.local.migrations.MIGRATION_47_48
 import com.farouktouil.farouktouil.core.data.local.migrations.MIGRATION_48_49
+import com.farouktouil.farouktouil.core.data.local.migrations.MIGRATION_49_50
 import com.farouktouil.farouktouil.personnel_feature.data.local.dao.RemoteKeysDao
 import com.farouktouil.farouktouil.personnel_feature.data.local.entities.RemoteKey
 
@@ -50,7 +51,7 @@ import com.farouktouil.farouktouil.personnel_feature.data.local.entities.RemoteK
         NewsEntity::class,
         NewsRemoteKey::class
     ],
-    version = 49,
+    version = 50,
     exportSchema = true
 )
 @TypeConverters(Converters::class)
@@ -78,7 +79,8 @@ abstract class AppDatabase : RoomDatabase() {
                     MIGRATION_43_44,
                     MIGRATION_46_47,
                     MIGRATION_47_48,
-                    MIGRATION_48_49
+                    MIGRATION_48_49,
+                    MIGRATION_49_50
                 )
                 .fallbackToDestructiveMigration()
                 .createFromAsset("database/initial_data.db") // Optional: If you have initial data

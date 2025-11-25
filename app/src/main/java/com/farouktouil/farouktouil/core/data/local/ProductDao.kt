@@ -31,11 +31,10 @@ interface ProductDao {
     @Query("SELECT * FROM products WHERE quantity <= minQuantity")
     fun getLowStockProducts(): Flow<List<ProductEntity>>
 
-    @Query("SELECT * FROM products WHERE quantity > minQuantity AND quantity <= maxQuantity")
+    @Query("SELECT * FROM products WHERE quantity > minQuantity")
     fun getNormalStockProducts(): Flow<List<ProductEntity>>
-
-    @Query("SELECT * FROM products WHERE quantity >= maxQuantity")
-    fun getOverStockProducts(): Flow<List<ProductEntity>>
+    
+    // Removed overstock check as it's no longer needed without maxQuantity
 
     @Query("UPDATE products SET quantity = :newQuantity WHERE productId = :productId")
     suspend fun updateProductQuantity(productId: Int, newQuantity: Int)
